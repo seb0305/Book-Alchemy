@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Author</title>
+</head>
+<body>
+    <h1>Add Author</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form method="POST">
+        <label>Name:</label>
+        <input type="text" name="name" required><br>
+        <label>Birth Date:</label>
+        <input type="date" name="birth_date"><br>
+        <label>Date of Death:</label>
+        <input type="date" name="date_of_death"><br>
+        <button type="submit">Add Author</button>
+    </form>
+</body>
+</html>

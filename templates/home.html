@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Home</title>
+</head>
+<body>
+    <h1>Library</h1>
+    <a href="{{ url_for('add_author') }}">Add Author</a> | <a href="{{ url_for('add_book') }}">Add Book</a>
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search books or authors..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+    <form method="GET">
+        <label>Sort by:</label>
+        <select name="sort">
+            <option value="title" {% if request.args.get('sort') == 'title' %}selected{% endif %}>Title</option>
+            <option value="author" {% if request.args.get('sort') == 'author' %}selected{% endif %}>Author</option>
+        </select>
+        <button type="submit">Sort</button>
+    </form>
+    {% if books %}
+        <ul>
+            {% for book in books %}
+                <li>
+                    <img src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-M.jpg" alt="Cover">
+                    {{ book.title }} by {{ book.author.name }}
+                    <form method="POST" action="{{ url_for('delete_book', book_id=book.id) }}" style="display:inline;">
+                        <button type="submit">Delete Book</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No books found matching your search.</p>
+    {% endif %}
+</body>
+</html>
