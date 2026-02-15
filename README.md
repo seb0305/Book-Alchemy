@@ -1,36 +1,115 @@
 # Digital Library Flask App
+**Full-Stack Flask Web Application for Managing Books & Authors with Search, Sort & OpenLibrary Covers**
 
-A simple Flask web application for managing a digital library. Users can add, search, sort, and delete books and authors.
+![Python](https://www.python.org/)
+![Flask](https://flask.palletsprojects.com/)
+![SQLite](https://www.sqlite.org/)
+![SQLAlchemy](https://www.sqlalchemy.org/)
+![HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
+![Bootstrap](https://getbootstrap.com/)
 
-## Features
+## 🎯 Features
 
-- Add authors and books to the library.
-- Search books by title or author.
-- Sort books by title or author.
-- Delete books and optionally their authors.
-- Display book covers using the OpenLibrary API.
+| Feature | Description |
+|---------|-------------|
+| **Author Management** | Add authors with name, birth/death dates  |
+| **Book Catalog** | Add books by ISBN, title, year + assign authors  |
+| **Smart Search** | Query books by title OR author name  |
+| **Sorting Options** | Sort by title or author alphabetically  |
+| **Book Deletion** | Delete books + auto-remove orphan authors  |
+| **Book Covers** | Dynamic covers via OpenLibrary API  |
+| **Flash Messages** | Success/error feedback on actions  |
 
-## Setup
+## 🏗️ Tech Stack
 
-1. Clone the repository.
-2. Install dependencies:
+**Backend:** Flask + Flask-SQLAlchemy + SQLite  
+**Frontend:** HTML Templates + Bootstrap CSS + Jinja2  
+**Database:** SQLite (`data/library.sqlite`) with Author/Book models 
+**External:** OpenLibrary API for ISBN covers  
+**Deployment:** Ready for Render/Heroku/PythonAnywhere
+
+## 🚀 Quick Start
+
+```bash
+# Clone & install
+git clone <your-repo-url>
+cd digital-library
 pip install flask flask-sqlalchemy
-3. Create a `data` directory in the project root.
-4. Run the app:
+
+# Create data dir
+mkdir data
+
+# Run
 python app.py
-5. Visit `http://localhost:5000` in your browser.
+# Visit http://localhost:5000
+```
 
-## Usage
+## 🎮 How to Use
+1. Add Authors
 
-- **Add Author:** Go to `/add_author` and fill out the form.
-- **Add Book:** Go to `/add_book` and fill out the form.
-- **Home Page:** View, search, and sort books on the home page.
-- **Delete Book:** Click the "Delete Book" button on the home page.
+    /add_author → Name + Birth/Death dates → Submit
 
-## Contributing
+2. Add Books
 
-Feel free to fork and submit pull requests for improvements.
+    /add_book → ISBN + Title + Year + Select Author → Submit
 
-## License
+3. Browse & Manage
 
-MIT
+    Home (/) → Search "Tolkien" → Sort by author → Delete books
+
+Example Workflow:
+Add J.R.R. Tolkien (1957-) → Add "The Hobbit" (ISBN: 9780547928227) → Search "Hobbit" → View cover!
+
+## 🧠 Core Mechanics
+- Models: Author (name, dates) → Book (isbn, title, year, author_id)
+
+- Queries: Book.query.join(Author).filter(...) for search/sort
+
+- Deletion: Remove book → Check author.books → Delete orphan
+
+- Covers: https://covers.openlibrary.org/b/isbn/{isbn}-M.jpg
+
+## 📊 Database Schema
+```text
+erDiagram
+    Author {
+        int id PK
+        string name
+        date birthdate
+        date dateofdeath
+    }
+    Book {
+        int id PK
+        string isbn UK
+        string title
+        int publicationyear
+        int author_id FK
+    }
+    Author ||--o{ Book : "has"
+```
+
+## 📝 Development
+```bash
+# Debug mode (auto-reload)
+export FLASK_ENV=development
+flask run
+
+# Create/migrate DB
+flask shell
+>>> from data_models import db; db.create_all()
+
+# Test routes
+curl http://localhost:5000/?q=hobbit
+```
+
+## 🙌 Contributing
+- Fork & clone
+
+- Add features (e.g., edit forms, genres)
+
+- Test add/search/delete cycle
+
+- Submit PR!
+
+## 📄 License
+MIT - Free for educational use!
