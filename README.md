@@ -1,12 +1,12 @@
 # Digital Library Flask App
 **Full-Stack Flask Web Application for Managing Books & Authors with Search, Sort & OpenLibrary Covers**
 
-![Python](https://www.python.org/)
-![Flask](https://flask.palletsprojects.com/)
-![SQLite](https://www.sqlite.org/)
-![SQLAlchemy](https://www.sqlalchemy.org/)
-![HTML](https://developer.mozilla.org/en-US/docs/Web/HTML)
-![Bootstrap](https://getbootstrap.com/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-2.0%2B-blueviolet)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-3.40%2B-brightgreen)](https://www.sqlite.org/)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0%2B-orange)](https://www.sqlalchemy.org/)
+[![HTML](https://img.shields.io/badge/HTML5-CSS3-yellow)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3%2B-purple)](https://getbootstrap.com/)
 
 ## 🎯 Features
 
